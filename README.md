@@ -46,16 +46,20 @@ python tray_app.py --once
 # 前台运行并打印调试信息（排查用）
 python tray_app.py --debug
 
-# 静默常驻（推荐；双击 start_tray.bat 也可以）
+# 静默常驻（推荐；双击 start_tray.bat 或桌面快捷方式也可以）
 pythonw tray_app.py
 
 # 其他命令
+python tray_app.py --install-shortcut # 在桌面创建启动快捷方式（不弹黑窗）
 python tray_app.py --interval 15      # 每 15 秒刷新（默认 30 秒）
 python tray_app.py --quit             # 让正在运行的托盘退出
 python tray_app.py --autostart on     # 开机自启（启动文件夹快捷方式）
 python tray_app.py --autostart off
 python tray_app.py --autostart status
 ```
+
+**退出后怎么重新打开**：双击桌面快捷方式「2.4G电量托盘」，或双击项目目录里的
+`start_tray.bat`，或在项目目录运行 `pythonw tray_app.py`。已经开着时重复启动不会有副作用。
 
 **Windows 11 提示**：新出现的托盘图标默认收在右下角「隐藏的图标（^）」里。
 把图标从溢出区拖到任务栏上，或在「设置 → 个性化 → 任务栏 → 其他系统托盘图标」里打开即可常显。

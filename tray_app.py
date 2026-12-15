@@ -198,6 +198,19 @@ def set_autostart(enabled: bool) -> bool:
     return not win_shell.shortcut_exists(lnk)
 
 
+def desktop_lnk() -> str:
+    return os.path.join(win_shell.desktop_dir(), LNK_NAME)
+
+
+def install_desktop_shortcut() -> bool:
+    """在桌面创建启动快捷方式（目标是 pythonw，不弹黑窗）。"""
+    return win_shell.create_shortcut(
+        desktop_lnk(), pythonw_path(),
+        arguments=f'"{os.path.join(BASE_DIR, "tray_app.py")}"',
+        workdir=BASE_DIR,
+        description="2.4G 外设电量托盘：在任务栏实时显示电量")
+
+
 # --------------------------------------------------------------------------
 # 托盘程序
 # --------------------------------------------------------------------------
@@ -470,10 +483,17 @@ def main() -> int:
                         help=f"刷新间隔（秒，默认 {DEFAULT_INTERVAL}）")
     parser.add_argument("--autostart", choices=["on", "off", "status"],
                         help="开机自启：on 打开 / off 关闭 / status 查看")
+    parser.add_argument("--install-shortcut", action="store_true",
+                        help="在桌面创建启动快捷方式")
     args = parser.parse_args()
 
     if args.once:
         return cli_once(args.debug)
+
+    if args.install_shortcut:
+        ok = install_desktop_shortcut()
+        print("已创建桌面快捷方式：" + desktop_lnk() if ok else "创建桌面快捷方式失败")
+        return 0 if ok else 1
 
     if args.autostart:
         if args.autostart == "status":
